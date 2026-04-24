@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ai Syatun Hidayah | E-commerce Virtual Assistant Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        html { scroll-behavior: smooth; }
+        .fade-in { animation: fadeIn 1.2s ease-out forwards; opacity: 0; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .tool-card { 
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+            cursor: pointer; 
+        }
+        .tool-card:hover { 
+            transform: translateY(-8px); 
+            box-shadow: 0 12px 25px -5px rgba(0, 0, 0, 0.1);
+            border-color: #3b82f6; 
+        }
+
+        .modal { 
+            display: none; 
+            position: fixed; 
+            z-index: 100; 
+            left: 0; top: 0; 
+            width: 100%; height: 100%; 
+            background-color: rgba(15, 23, 42, 0.8); 
+            backdrop-filter: blur(5px); 
+        }
+        .modal-content { 
+            background-color: white; 
+            margin: 10vh auto; 
+            padding: 32px; 
+            border-radius: 24px; 
+            width: 90%; 
+            max-width: 500px; 
+            animation: modalSlide 0.4s ease-out; 
+        }
+        @keyframes modalSlide { 
+            from { transform: scale(0.9); opacity: 0; } 
+            to { transform: scale(1); opacity: 1; } 
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+
+    <nav class="fixed w-full bg-white/90 backdrop-blur-md shadow-sm z-50">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-xl font-bold text-blue-900 tracking-tight underline decoration-blue-500 decoration-4">Ai Portfolio</div>
+            <div class="hidden md:flex space-x-8 font-semibold">
+                <button onclick="scrollToSection('about')" class="text-slate-600 hover:text-blue-600 transition text-sm uppercase tracking-wider">About</button>
+                <button onclick="scrollToSection('projects')" class="text-slate-600 hover:text-blue-600 transition text-sm uppercase tracking-wider">Projects</button>
+                <button onclick="scrollToSection('tools')" class="text-slate-600 hover:text-blue-600 transition text-sm uppercase tracking-wider">Tools</button>
+                <button onclick="scrollToSection('contact')" class="text-slate-600 hover:text-blue-600 transition text-sm uppercase tracking-wider">Let's Work</button>
+            </div>
+        </div>
+    </nav>
+
+    <header class="min-h-screen flex items-center justify-center bg-blue-900 text-white pt-20 px-4">
+        <div class="max-w-4xl text-center fade-in">
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-6 tracking-tight">Ai Syatun Hidayah</h1>
+            <h2 class="text-2xl md:text-3xl text-blue-200 mb-8 font-light italic">E-commerce Virtual Assistant Specialist</h2>
+            <p class="text-lg md:text-xl text-blue-100/80 mb-12 leading-relaxed max-w-2xl mx-auto">
+                Detail-oriented English Literature student (GPA 3.5), dedicated to streamlining online store operations and delivering professional bilingual support for global brands.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <button onclick="scrollToSection('contact')" class="bg-white text-blue-900 font-bold py-4 px-10 rounded-full shadow-xl hover:bg-blue-50 transition transform hover:-translate-y-1">
+                    Let's Work Together
+                </button>
+                <button onclick="scrollToSection('projects')" class="border border-blue-400 text-white font-bold py-4 px-10 rounded-full hover:bg-blue-800 transition">
+                    View My Projects
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section id="about" class="py-28 bg-white">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-blue-900 uppercase tracking-widest">About Me</h2>
+                <div class="h-1.5 w-20 bg-blue-500 mx-auto mt-2"></div>
+            </div>
+            <div class="bg-slate-50 p-10 rounded-3xl border border-slate-100 shadow-sm leading-relaxed">
+                <p class="text-slate-700 text-lg md:text-xl text-center">
+                    I am a highly organized professional based in Indonesia, targeting the global market. My academic background in Literature sharpens my communication and copywriting skills, while my technical proficiency in e-commerce platforms ensures efficient store management. I focus on precision, speed, and client satisfaction.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="py-28 bg-slate-50 border-t border-slate-100">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-blue-900 uppercase tracking-widest">Featured Projects</h2>
+                <div class="h-1.5 w-20 bg-blue-500 mx-auto mt-4"></div>
+                <p class="text-slate-500 mt-6 text-lg">A showcase of my recent work in e-commerce management and operational systems.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                
+                <a href="#" target="_blank" class="group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-300 border border-slate-200 flex flex-col">
+                    <div class="h-56 bg-slate-200 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1661956602116-aa6865609028?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Project 1" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <div class="p-8 flex-1 flex flex-col">
+                        <div class="text-xs font-bold text-blue-500 uppercase tracking-wider mb-2">Store Management</div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-3">Shopify Optimization</h3>
+                        <p class="text-slate-600 text-sm mb-6 flex-1">Complete product listing optimization and storefront organization, resulting in a cleaner user experience.</p>
+                        <span class="text-blue-600 font-semibold text-sm group-hover:text-blue-800 transition flex items-center">
+                            View Project <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+                        </span>
+                    </div>
+                </a>
+                
+                <a href="#" target="_blank" class="group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-300 border border-slate-200 flex flex-col">
+                    <div class="h-56 bg-slate-200 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Project 2" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <div class="p-8 flex-1 flex flex-col">
+                        <div class="text-xs font-bold text-blue-500 uppercase tracking-wider mb-2">Process Documentation</div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-3">Client Onboarding SOP</h3>
+                        <p class="text-slate-600 text-sm mb-6 flex-1">Created a highly structured Notion workspace to document Standard Operating Procedures (SOPs) for a remote team.</p>
+                        <span class="text-blue-600 font-semibold text-sm group-hover:text-blue-800 transition flex items-center">
+                            View Project <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+                        </span>
+                    </div>
+                </a>
+
+                <a href="#" target="_blank" class="group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-300 border border-slate-200 flex flex-col">
+                    <div class="h-56 bg-slate-200 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1542744094-24638ea0b4b6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Project 3" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <div class="p-8 flex-1 flex flex-col">
+                        <div class="text-xs font-bold text-blue-500 uppercase tracking-wider mb-2">Copywriting & Data Entry</div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-3">Amazon Product Descriptions</h3>
+                        <p class="text-slate-600 text-sm mb-6 flex-1">Drafted clear, grammatically flawless, and SEO-friendly product descriptions tailored for international buyers.</p>
+                        <span class="text-blue-600 font-semibold text-sm group-hover:text-blue-800 transition flex items-center">
+                            View Project <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+                        </span>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="tools" class="py-28 bg-white border-t border-slate-100">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <h2 class="text-3xl font-bold text-blue-900 mb-4 uppercase tracking-widest">Tools & Platforms</h2>
+            <div class="h-1.5 w-20 bg-blue-500 mx-auto mb-6"></div>
+            <p class="text-slate-500 mb-20 text-lg">Click on each platform to see my specific service scope.</p>
+            
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-3 gap-8">
+                
+                <div onclick="openModal('Shopify', 'End-to-end e-commerce management for global brands.', ['Storefront Customization', 'Inventory & Order Fulfillment', 'App Integration & Management', 'High-Converting Product Pages'])" 
+                     class="tool-card flex flex-col items-center justify-center p-8 bg-white rounded-2xl border border-slate-200 min-h-[180px] shadow-sm">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/0/0e/Shopify_logo_2018.svg" class="h-12 mb-5 object-contain">
+                    <span class="font-bold text-slate-700 text-sm uppercase">Shopify</span>
+                </div>
+
+                <div onclick="openModal('Amazon Seller Central', 'Specialized support for FBA and FBM sellers.', ['Listing Optimization & SEO', 'PPC Campaign Monitoring', 'Stock Forecasting', 'Review & Feedback Management'])" 
+                     class="tool-card flex flex-col items-center justify-center p-8 bg-white rounded-2xl border border-slate-200 min-h-[180px] shadow-sm">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" class="h-10 mb-5 pt-2 object-contain">
+                    <span class="font-bold text-slate-700 text-sm uppercase">Amazon</span>
+                </div>
+
+                <div onclick="openModal('Etsy', 'Managing creative and handmade business storefronts.', ['Etsy SEO & Keyword Research', 'Order Processing', 'Customer Inquiry Handling', 'Shop Policy Setup'])" 
+                     class="tool-card flex flex-col items-center justify-center p-8 bg-white rounded-2xl border border-slate-200 min-h-[180px] shadow-sm">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/8/89/Etsy_logo.svg" class="h-12 mb-5 object-contain">
+                    <span class="font-bold text-slate-700 text-sm uppercase">Etsy</span>
+                </div>
+
+                <div onclick="openModal('Notion', 'Professional workspace for project tracking and SOPs.', ['Systemized SOP Creation', 'Project Management Databases', 'Client Portal Management', 'Team Documentation'])" 
+                     class="tool-card flex flex-col items-center justify-center p-8 bg-white rounded-2xl border border-slate-200 min-h-[180px] shadow-sm">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/e/e9/Notion-logo.svg" class="h-14 mb-5 object-contain">
+                    <span class="font-bold text-slate-700 text-sm uppercase">Notion</span>
+                </div>
+
+                <div onclick="openModal('Communication Tools', 'Fluent in professional team communication platforms.', ['Instant Response Time', 'Slack/Discord Workspace Management', 'Professional Email Etiquette', 'Meeting Scheduling'])" 
+                     class="tool-card flex flex-col items-center justify-center p-8 bg-white rounded-2xl border border-slate-200 min-h-[180px] shadow-sm">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/d/d5/Slack_icon_2019.svg" class="h-12 mb-5 object-contain">
+                    <span class="font-bold text-slate-700 text-sm uppercase">Slack</span>
+                </div>
+
+                <div onclick="openModal('Social Commerce', 'Leveraging social media for business growth.', ['Meta Business Suite Management', 'TikTok Shop Global Strategy', 'Pinterest Business Marketing', 'Instagram Shopping Setup'])" 
+                     class="tool-card flex flex-col items-center justify-center p-8 bg-white rounded-2xl border border-slate-200 min-h-[180px] shadow-sm">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/7/7b/Meta_Platforms_Inc._logo.svg" class="h-10 mb-5 object-contain">
+                    <span class="font-bold text-slate-700 text-sm uppercase">Meta</span>
+                </div>
+
+                <div onclick="openModal('Google Workspace', 'Advanced data management and reporting.', ['Advanced Google Sheets Analysis', 'Professional Presentations', 'Internal Drive Organization', 'Data Migration'])" 
+                     class="tool-card flex flex-col items-center justify-center p-8 bg-white rounded-2xl border border-slate-200 min-h-[180px] shadow-sm">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/5/59/Google_Workspace_Logo.svg" class="h-12 mb-5 object-contain">
+                    <span class="font-bold text-slate-700 text-sm uppercase">Workspace</span>
+                </div>
+
+                <div onclick="openModal('Visual Design', 'Creating professional brand assets for global stores.', ['E-commerce Product Listing Graphics', 'Social Media Branding', 'Email Newsletter Design', 'Amazon EBC/A+ Content Design'])" 
+                     class="tool-card flex flex-col items-center justify-center p-8 bg-white rounded-2xl border border-slate-200 min-h-[180px] shadow-sm">
+                    <img src="https://www.vectorlogo.zone/logos/canva/canva-icon.svg" class="h-14 mb-5 object-contain">
+                    <span class="font-bold text-slate-700 text-sm uppercase">Canva</span>
+                </div>
+
+                <div onclick="openModal('Agile Project Management', 'Ensuring tasks are delivered with precision and speed.', ['Asana/Trello Workflow Optimization', 'Task Prioritization', 'Deadline Management', 'Status Reporting'])" 
+                     class="tool-card flex flex-col items-center justify-center p-8 bg-white rounded-2xl border border-slate-200 min-h-[180px] shadow-sm">
+                    <img src="https://cdn.worldvectorlogo.com/logos/trello.svg" class="h-12 mb-5 object-contain">
+                    <span class="font-bold text-slate-700 text-sm uppercase">Trello</span>
+                </div>
+                <div onclick="openModal('TikTok Shop', 'Integrating content and commerce for high-growth potential.', ['TikTok Shop Product Listing', 'Affiliate Management', 'Video Shopping Integration', 'Live Dashboard Monitoring'])" 
+         class="tool-card flex flex-col items-center justify-center p-8 bg-white rounded-2xl border border-slate-200 min-h-[180px] shadow-sm">
+        <img src="https://www.pngarts.com/files/13/TikTok-Logo-PNG-Transparent-Background.png" class="h-12 mb-5 object-contain">
+        <span class="font-bold text-slate-700 text-sm uppercase">TikTok Shop</span>
+    </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-28 bg-slate-900 text-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold uppercase tracking-widest">Let's Work Together</h2>
+                <div class="h-1.5 w-20 bg-blue-500 mx-auto mt-4"></div>
+                <p class="text-slate-400 mt-6 text-lg">Choose a plan that fits your business or send me a direct inquiry.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                <div class="space-y-8">
+                    <h3 class="text-2xl font-semibold mb-6 text-blue-400">Service Packages</h3>
+                    
+                    <div class="bg-slate-800 p-8 rounded-2xl border-l-4 border-blue-500 shadow-xl transition hover:bg-slate-700">
+                        <h4 class="font-bold text-xl mb-2">Daily Maintenance</h4>
+                        <p class="text-slate-400 text-sm mb-6">Ideal for small shops needing consistent daily assistance.</p>
+                        <ul class="text-sm space-y-3 text-slate-200">
+                            <li><i class="fa-solid fa-check text-green-500 mr-2"></i> 2-3 Hours Daily Support</li>
+                            <li><i class="fa-solid fa-check text-green-500 mr-2"></i> Order & Customer Inquiry Management</li>
+                            <li><i class="fa-solid fa-check text-green-500 mr-2"></i> Stock & Price Updates</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-slate-800 p-8 rounded-2xl border-l-4 border-purple-500 shadow-xl transition hover:bg-slate-700">
+                        <h4 class="font-bold text-xl mb-2">Full Management</h4>
+                        <p class="text-slate-400 text-sm mb-6">Complete platform takeover to maximize your growth.</p>
+                        <ul class="text-sm space-y-3 text-slate-200">
+                            <li><i class="fa-solid fa-check text-purple-500 mr-2"></i> Full Store Operations</li>
+                            <li><i class="fa-solid fa-check text-purple-500 mr-2"></i> SEO Listing & Uploads</li>
+                            <li><i class="fa-solid fa-check text-purple-500 mr-2"></i> Data Analytics & Reporting</li>
+                            <li><i class="fa-solid fa-check text-purple-500 mr-2"></i> Workflow & SOP Optimization</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="bg-white text-slate-800 p-10 rounded-3xl shadow-2xl">
+                    <h3 class="text-2xl font-bold mb-6">Inquiry Form</h3>
+                    <form action="#" class="space-y-5">
+                        <div>
+                            <label class="block text-xs font-black uppercase text-slate-400 mb-2">Your Name</label>
+                            <input type="text" placeholder="Full Name" class="w-full px-4 py-4 rounded-xl bg-slate-100 border-none focus:ring-2 focus:ring-blue-500 transition">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-black uppercase text-slate-400 mb-2">Business Email</label>
+                            <input type="email" placeholder="email@business.com" class="w-full px-4 py-4 rounded-xl bg-slate-100 border-none focus:ring-2 focus:ring-blue-500 transition">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-black uppercase text-slate-400 mb-2">I am interested in</label>
+                            <select class="w-full px-4 py-4 rounded-xl bg-slate-100 border-none focus:ring-2 focus:ring-blue-500 transition">
+                                <option>E-commerce Management</option>
+                                <option>General Virtual Assistant</option>
+                                <option>Data Entry / Admin</option>
+                                <option>Content Design (Canva)</option>
+                            </select>
+                        </div>
+                        <button type="button" onclick="window.location.href='mailto:workwithonly.aisy@gmail.com?subject=Inquiry for VA Services'" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-5 rounded-xl transition shadow-lg flex items-center justify-center">
+                            <i class="fa-solid fa-envelope text-xl mr-3"></i> Send Email
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 bg-white text-center border-t border-slate-200">
+        <p class="text-slate-400 text-sm font-medium tracking-widest">&copy; 2026 AI SYATUN HIDAYAH. ALL RIGHTS RESERVED.</p>
+    </footer>
+
+    <div id="toolModal" class="modal">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-6">
+                <h3 id="modalTitle" class="text-2xl font-bold text-blue-900"></h3>
+                <button onclick="closeModal()" class="text-slate-400 hover:text-red-500 text-3xl transition">&times;</button>
+            </div>
+            <p id="modalDesc" class="text-slate-600 mb-8 leading-relaxed italic"></p>
+            <div class="bg-blue-50 p-6 rounded-2xl border border-blue-100">
+                <h4 class="font-bold text-blue-800 mb-4 uppercase text-xs tracking-widest text-center">Service Scope</h4>
+                <ul id="modalList" class="space-y-4 text-slate-700 text-sm font-medium">
+                </ul>
+            </div>
+            <button onclick="closeModal()" class="w-full mt-8 bg-blue-900 text-white font-bold py-4 rounded-xl hover:bg-blue-800 transition shadow-lg">Close Details</button>
+        </div>
+    </div>
+
+    <script>
+        // FUNGSI UNTUK SCROLL HALAMAN
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // FUNGSI UNTUK MODAL
+        function openModal(title, desc, list) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalDesc').innerText = desc;
+            const listContainer = document.getElementById('modalList');
+            listContainer.innerHTML = ''; 
+            list.forEach(item => {
+                const li = document.createElement('li');
+                li.className = "flex items-start";
+                li.innerHTML = `<i class="fa-solid fa-check-circle text-blue-500 mt-1 mr-3"></i> <span>${item}</span>`;
+                listContainer.appendChild(li);
+            });
+            document.getElementById('toolModal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('toolModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('toolModal');
+            if (event.target == modal) { closeModal(); }
+        }
+    </script>
+</body>
+</html>
